@@ -64,7 +64,20 @@
     }
   };
 
-  // ============ 暗黑模式 + EasyMDE 排版美化 + 扩展 UI 样式 ============
+  // ============ 官方风格线性 SVG 图标（对齐云效 Teamix Icon 16px 描边质感） ============
+  const ICONS = {
+    auto: `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>`,
+    dark: `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1z"/></svg>`,
+    light: `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>`,
+    copyMd: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="1.6"/><path d="M4.5 10V6l2 2.4L8.5 6v4M11.3 6v4m0 0-1.3-1.4m1.3 1.4 1.3-1.4"/></svg>`,
+    branch: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="11.5" cy="5.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><path d="M4.5 5v6M11.5 7c0 2.5-2 3-7 3"/></svg>`,
+    spark: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h5.5M12 8.5v5M9.5 11h5"/></svg>`,
+    info: `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 3a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7zm.75 6.75h-1.5V7.2h1.5v4.05z"/></svg>`,
+    success: `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm2.98 4.86-3.5 3.9a.65.65 0 0 1-.94.03L4.9 8.7a.65.65 0 1 1 .9-.94l1.16 1.12 3.05-3.4a.65.65 0 1 1 .97.87z"/></svg>`,
+    warn: `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-.7 3.3h1.4v4.1H7.3V4.8zm.7 6.5a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>`,
+  };
+
+  // ============ 暗黑模式 + EasyMDE 排版美化 + 云效官方 Teamix/Fusion 风格 UI 样式 ============
   // invert 打底。contrast(0.92) 抬黑位做表面分层（解决死黑压平），saturate(0.85)
   // 抑制霓虹感。三域均无文档级滚动，filter 放 html 上不破坏 fixed 弹窗。
   // 2026-12 修复：排除浅色皮肤 .CodeMirror.cm-s-easymde / .cm-s-default，避免 Projex
@@ -106,15 +119,15 @@
     input::placeholder, textarea::placeholder { color: #7f7f7f !important; opacity: 1; }
   `;
 
-  // EasyMDE Markdown 预览排版美化（亮色语义值，暗色下经 html filter 自然协调）
+  // EasyMDE Markdown 预览排版美化（使用云效官方字体栈与色值，亮暗双模式无缝一致）
   const MD_PREVIEW_CSS = `
     .EasyMDEContainer .editor-preview,
     .EasyMDEContainer .editor-preview-side {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif !important;
+      font-family: var(--font-family-base, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif) !important;
       font-size: 14px !important;
       line-height: 1.75 !important;
-      color: #262626 !important;
-      background: #ffffff !important;
+      color: var(--color-text1-4, #292929) !important;
+      background: var(--color-fill1-1, #ffffff) !important;
       padding: 12px 16px !important;
       overflow-wrap: anywhere !important;
       word-break: break-word !important;
@@ -123,7 +136,8 @@
     .EasyMDEContainer .editor-preview-side > *:first-child { margin-top: 0 !important; }
     .EasyMDEContainer .editor-preview h1, .EasyMDEContainer .editor-preview-side h1 {
       font-size: 20px !important; font-weight: 600 !important; line-height: 1.4 !important;
-      margin: 18px 0 10px !important; padding-bottom: 6px !important; border-bottom: 1px solid #eceef2 !important;
+      margin: 18px 0 10px !important; padding-bottom: 6px !important;
+      border-bottom: 1px solid var(--color-line1-1, #e9edf0) !important;
     }
     .EasyMDEContainer .editor-preview h2, .EasyMDEContainer .editor-preview-side h2 {
       font-size: 17px !important; font-weight: 600 !important; line-height: 1.45 !important;
@@ -150,21 +164,25 @@
     }
     .EasyMDEContainer .editor-preview blockquote, .EasyMDEContainer .editor-preview-side blockquote {
       margin: 10px 0 !important; padding: 8px 14px !important;
-      border-left: 3px solid #d0d5dd !important; background: #f7f8fa !important;
-      color: #595959 !important; border-radius: 0 4px 4px 0 !important;
+      border-left: 3px solid var(--color-line1-3, #c6cdd4) !important;
+      background: var(--color-fill1-2, #f2f5f7) !important;
+      color: var(--color-text1-3, #575757) !important;
+      border-radius: 0 var(--corner-2, 4px) var(--corner-2, 4px) 0 !important;
     }
     .EasyMDEContainer .editor-preview code, .EasyMDEContainer .editor-preview-side code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-      font-size: 12.5px !important; background: #f2f4f7 !important; color: #c7254e !important;
-      padding: 1px 5px !important; border-radius: 3px !important;
+      font-size: 12.5px !important; background: var(--color-fill1-2, #f2f5f7) !important;
+      color: var(--color-error-5, #cd3021) !important;
+      padding: 1px 5px !important; border-radius: var(--corner-1, 2px) !important;
     }
     .EasyMDEContainer .editor-preview pre, .EasyMDEContainer .editor-preview-side pre {
-      background: #f5f6f8 !important; border: 1px solid #e6e8ec !important;
-      border-radius: 6px !important; padding: 10px 14px !important;
+      background: var(--color-fill1-2, #f2f5f7) !important;
+      border: 1px solid var(--color-line1-1, #e9edf0) !important;
+      border-radius: var(--corner-2, 4px) !important; padding: 10px 14px !important;
       margin: 10px 0 !important; overflow-x: auto !important; line-height: 1.55 !important;
     }
     .EasyMDEContainer .editor-preview pre code, .EasyMDEContainer .editor-preview-side pre code {
-      background: transparent !important; color: #262626 !important; padding: 0 !important;
+      background: transparent !important; color: var(--color-text1-4, #292929) !important; padding: 0 !important;
     }
     .EasyMDEContainer .editor-preview table, .EasyMDEContainer .editor-preview-side table {
       border-collapse: collapse !important; width: 100% !important; margin: 10px 0 !important;
@@ -172,30 +190,41 @@
     }
     .EasyMDEContainer .editor-preview th, .EasyMDEContainer .editor-preview td,
     .EasyMDEContainer .editor-preview-side th, .EasyMDEContainer .editor-preview-side td {
-      border: 1px solid #e5e6eb !important; padding: 6px 10px !important; text-align: left !important;
+      border: 1px solid var(--color-line1-2, #dae0e5) !important;
+      padding: 6px 10px !important; text-align: left !important;
     }
     .EasyMDEContainer .editor-preview th, .EasyMDEContainer .editor-preview-side th {
-      background: #f5f6f8 !important; font-weight: 600 !important;
+      background: var(--color-fill1-2, #f2f5f7) !important; font-weight: 600 !important;
     }
     .EasyMDEContainer .editor-preview a, .EasyMDEContainer .editor-preview-side a {
-      color: #1b9aee !important; text-decoration: none !important;
+      color: var(--color-brand1-6, #006ad4) !important; text-decoration: none !important;
     }
     .EasyMDEContainer .editor-preview a:hover, .EasyMDEContainer .editor-preview-side a:hover {
       text-decoration: underline !important;
     }
     .EasyMDEContainer .editor-preview hr, .EasyMDEContainer .editor-preview-side hr {
-      border: 0 !important; border-top: 1px solid #e5e6eb !important; margin: 14px 0 !important;
+      border: 0 !important; border-top: 1px solid var(--color-line1-1, #e9edf0) !important;
+      margin: 14px 0 !important;
     }
   `;
 
-  // 扩展自身 UI 样式（全亮色语义值，暗色下经 html filter 自然同步）
+  // 复刻云效官方 Teamix / Fusion Next 组件库视觉与交互体系（全部复用官方 CSS Variables）
   const UI_CSS = (tipBg, tipFg) => `
-    #yx-theme-toggle { position: relative; }
+    #yx-theme-toggle {
+      position: relative; width: 32px; height: 32px; border-radius: var(--corner-2, 4px);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      color: var(--color-text1-2, #6e6e6e); background: transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    #yx-theme-toggle:hover {
+      background: var(--color-fill1-2, #f2f5f7); color: var(--color-text1-4, #292929);
+    }
+    #yx-theme-toggle .yx-icon { display: inline-flex; align-items: center; justify-content: center; }
     #yx-theme-toggle::after {
       content: attr(data-tip); display: none; position: absolute; z-index: 10000;
       top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
       background: ${tipBg}; color: ${tipFg}; font-size: 12px; line-height: 1;
-      padding: 8px 12px; border-radius: 4px; white-space: nowrap; pointer-events: none;
+      padding: 8px 12px; border-radius: var(--corner-2, 4px); white-space: nowrap; pointer-events: none;
     }
     #yx-theme-toggle::before {
       content: ""; display: none; position: absolute; z-index: 10000;
@@ -204,127 +233,221 @@
     }
     #yx-theme-toggle:hover::after, #yx-theme-toggle:hover::before { display: block; }
     #yx-theme-toggle .yx-status-dot {
-      position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px;
-      border-radius: 50%; background: #23b066; pointer-events: none;
-      box-shadow: 0 0 0 1.5px #ffffff;
+      position: absolute; right: 5px; bottom: 5px; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--color-success-5, #35af58); pointer-events: none;
+      box-shadow: 0 0 0 1.5px var(--color-fill1-1, #ffffff);
     }
-    #yx-theme-toggle.yx-state-refreshing .yx-status-dot { background: #fa8c16; }
-    #yx-theme-toggle.yx-state-expired .yx-status-dot { background: #e53935; }
-    #yx-theme-toggle.yx-state-unknown .yx-status-dot { background: #9aa0a6; }
+    #yx-theme-toggle.yx-state-refreshing .yx-status-dot,
+    #yx-theme-toggle.yx-state-checking .yx-status-dot { background: var(--color-warning-5, #e28200); }
+    #yx-theme-toggle.yx-state-expired .yx-status-dot { background: var(--color-error-5, #cd3021); }
+    #yx-theme-toggle.yx-state-unknown .yx-status-dot { background: var(--color-text1-1, #adadad); }
 
+    /* 复刻云效顶栏通知标签（同高度 26px / 4px 圆角） */
     #yx-expired-pill {
-      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
-      margin: 0 4px; border-radius: 13px; background: #fff1f0; border: 1px solid #ffa39e;
-      color: #cf1322; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
-      user-select: none; transition: background 0.15s;
+      display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px;
+      margin: 0 6px; border-radius: var(--corner-2, 4px);
+      background: #fdeceb; border: 1px solid #f7c7c3; color: var(--color-error-5, #cd3021);
+      font-family: var(--font-family-base, -apple-system, sans-serif);
+      font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      user-select: none; transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    #yx-expired-pill:hover { background: #ffccc7; }
+    #yx-expired-pill:hover { background: #fadbd8; border-color: #ef9a9a; }
     #yx-expired-pill.yx-floating {
       position: fixed; top: 12px; right: 16px; z-index: 10002;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+      box-shadow: var(--shadow-2, 0 5px 15px rgba(0,0,0,0.15));
     }
 
+    /* 复刻云效官方 .next-overlay-inner 浮层面板 */
     #yx-popover {
-      position: fixed; top: 52px; right: 16px; width: 300px; z-index: 10005;
-      background: #ffffff; color: #1f2329; border: 1px solid #e5e6eb; border-radius: 8px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.14); padding: 14px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      font-size: 13px; line-height: 1.5; display: none;
+      position: fixed; top: 52px; right: 16px; width: 312px; z-index: 10005;
+      background: var(--color-fill1-1, #ffffff); color: var(--color-text1-4, #292929);
+      border: 1px solid var(--color-line1-1, #e9edf0); border-radius: var(--corner-2, 4px);
+      box-shadow: var(--shadow-2, 0 5px 15px rgba(0,0,0,0.15));
+      font-family: var(--font-family-base, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif);
+      font-size: 13px; line-height: 1.5; display: none; overflow: hidden;
     }
     #yx-popover.yx-open { display: block; }
     #yx-popover .yx-pop-head {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #f0f1f4;
+      padding: 12px 16px; border-bottom: 1px solid var(--color-line1-1, #e9edf0);
     }
-    #yx-popover .yx-pop-title { font-weight: 600; font-size: 14px; color: #1f2329; }
-    #yx-popover .yx-pop-ver { font-size: 11px; color: #8c959f; }
-    #yx-popover .yx-section { margin-bottom: 12px; }
+    #yx-popover .yx-pop-title {
+      font-weight: 600; font-size: 14px; color: var(--color-text1-4, #292929);
+    }
+    #yx-popover .yx-pop-ver {
+      font-size: 12px; color: var(--color-text1-1, #adadad);
+    }
+    #yx-popover .yx-pop-body { padding: 12px 16px 14px; }
+    #yx-popover .yx-section { margin-bottom: 14px; }
     #yx-popover .yx-section:last-child { margin-bottom: 0; }
-    #yx-popover .yx-sec-label {
-      font-size: 11px; font-weight: 600; color: #8c959f; margin-bottom: 6px; letter-spacing: 0.3px;
+    #yx-popover .yx-divider {
+      height: 1px; background: var(--color-line1-1, #e9edf0); margin: 12px 0;
     }
+    #yx-popover .yx-sec-label {
+      font-size: 12px; font-weight: 500; color: var(--color-text1-2, #6e6e6e); margin-bottom: 8px;
+    }
+
+    /* 复刻 Fusion Radio Button / 分段选择器 */
     #yx-popover .yx-seg {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      background: #f2f3f5; padding: 3px; border-radius: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--color-fill1-2, #f2f5f7); padding: 2px;
+      border-radius: var(--corner-2, 4px);
     }
     #yx-popover .yx-seg button {
-      border: 0; background: transparent; color: #4e5969; font-size: 12px;
-      padding: 5px 0; border-radius: 4px; cursor: pointer; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; border: 0; background: transparent;
+      color: var(--color-text1-3, #575757); font-size: 12px; font-weight: 500;
+      border-radius: var(--corner-2, 4px); cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
+    #yx-popover .yx-seg button:hover { color: var(--color-text1-4, #292929); }
     #yx-popover .yx-seg button.yx-active {
-      background: #ffffff; color: #1b9aee; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      background: var(--color-fill1-1, #ffffff); color: var(--color-brand1-6, #006ad4);
+      box-shadow: var(--shadow-1, 0 1px 3px rgba(0,0,0,0.08));
     }
+    #yx-popover .yx-seg svg { width: 13px; height: 13px; }
+
+    /* 会话状态卡片（复用官方 fill1-2 浅灰底 + 4px 圆角） */
     #yx-popover .yx-auth-box {
-      background: #f7f8fa; border: 1px solid #eceef2; border-radius: 6px; padding: 8px 10px;
-      font-size: 12px; color: #4e5969;
+      background: var(--color-fill1-2, #f2f5f7);
+      border-radius: var(--corner-2, 4px); padding: 10px 12px;
+      font-size: 12px; color: var(--color-text1-3, #575757);
     }
     #yx-popover .yx-auth-row {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;
     }
     #yx-popover .yx-auth-row:last-of-type { margin-bottom: 0; }
-    #yx-popover .yx-badge {
-      display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 500;
+    #yx-popover .yx-auth-val { color: var(--color-text1-4, #292929); font-variant-numeric: tabular-nums; }
+    /* 复刻 Fusion .next-tag 轻色标签 */
+    #yx-popover .yx-tag {
+      display: inline-flex; align-items: center; height: 20px; padding: 0 7px;
+      border-radius: var(--corner-2, 4px); font-size: 12px; font-weight: 500; line-height: 1;
     }
-    #yx-popover .yx-badge-ok { background: #e8f7ee; color: #18794e; }
-    #yx-popover .yx-badge-refreshing { background: #fff7e6; color: #d46b08; }
-    #yx-popover .yx-badge-expired { background: #fff1f0; color: #cf1322; }
-    #yx-popover .yx-badge-unknown { background: #f0f1f4; color: #646a73; }
-    #yx-popover .yx-btn-row { display: flex; gap: 6px; margin-top: 8px; }
-    #yx-popover .yx-btn {
-      flex: 1; height: 28px; border-radius: 5px; border: 1px solid #d9dce3;
-      background: #ffffff; color: #1f2329; font-size: 12px; cursor: pointer;
-    }
-    #yx-popover .yx-btn:hover { border-color: #1b9aee; color: #1b9aee; }
-    #yx-popover .yx-btn-primary {
-      background: #e6f4ff; border-color: #91caff; color: #0958d9; font-weight: 500;
-    }
-    #yx-popover .yx-btn-primary:hover { background: #bae0ff; border-color: #69b1ff; color: #003eb3; }
-    #yx-popover .yx-toggle-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 0; cursor: pointer; user-select: none; color: #1f2329;
-    }
-    #yx-popover .yx-toggle-row input { cursor: pointer; accent-color: #1b9aee; width: 15px; height: 15px; }
+    #yx-popover .yx-tag-ok { background: #e8f6ec; color: var(--color-success-5, #35af58); }
+    #yx-popover .yx-tag-refreshing,
+    #yx-popover .yx-tag-checking { background: #fff3e0; color: var(--color-warning-5, #e28200); }
+    #yx-popover .yx-tag-expired { background: #fdeceb; color: var(--color-error-5, #cd3021); }
+    #yx-popover .yx-tag-unknown { background: var(--color-fill1-3, #e9edf0); color: var(--color-text1-2, #6e6e6e); }
 
+    /* 复刻官方 .next-btn.next-medium.next-btn-normal / primary */
+    #yx-popover .yx-btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    #yx-popover .yx-btn {
+      flex: 1; height: 30px; border-radius: var(--corner-2, 4px); border: 1px solid transparent;
+      background: var(--color-fill1-1, #ffffff); color: var(--color-text1-3, #575757);
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      border-color: var(--color-line1-2, #dae0e5);
+    }
+    #yx-popover .yx-btn:hover:not(:disabled) {
+      border-color: var(--color-brand1-6, #006ad4); color: var(--color-brand1-6, #006ad4);
+    }
+    #yx-popover .yx-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    #yx-popover .yx-btn-primary {
+      background: var(--color-brand1-6, #006ad4); border-color: var(--color-brand1-6, #006ad4);
+      color: #ffffff;
+    }
+    #yx-popover .yx-btn-primary:hover:not(:disabled) {
+      background: #0058b0; border-color: #0058b0; color: #ffffff;
+    }
+
+    /* 复刻 Fusion .next-switch.next-switch-small 拨动开关 */
+    #yx-popover .yx-switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 6px 0; cursor: pointer; user-select: none;
+      color: var(--color-text1-4, #292929); font-size: 13px;
+    }
+    #yx-popover .yx-switch-row:hover { color: var(--color-brand1-6, #006ad4); }
+    #yx-popover .yx-switch {
+      position: relative; display: inline-block; width: 32px; height: 18px; flex-shrink: 0;
+    }
+    #yx-popover .yx-switch input {
+      position: absolute; opacity: 0; width: 0; height: 0; margin: 0;
+    }
+    #yx-popover .yx-switch-track {
+      position: absolute; inset: 0; border-radius: 9px;
+      background: var(--color-line1-3, #c6cdd4);
+      transition: background-color 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    #yx-popover .yx-switch-track::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+      border-radius: 50%; background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+      transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    #yx-popover .yx-switch input:checked + .yx-switch-track {
+      background: var(--color-brand1-6, #006ad4);
+    }
+    #yx-popover .yx-switch input:checked + .yx-switch-track::after {
+      transform: translateX(14px);
+    }
+    #yx-popover .yx-switch input:focus-visible + .yx-switch-track {
+      outline: 2px solid var(--color-brand1-1, #ddf1ff); outline-offset: 1px;
+    }
+
+    /* 复刻 Fusion Message.notice 全局轻提示（白底 + 左侧状态图标 + 官方投影） */
     #yx-toast {
-      position: fixed; top: 56px; left: 50%; transform: translateX(-50%) translateY(-8px);
-      z-index: 10010; background: #1f2329; color: #ffffff; font-size: 12px;
-      padding: 7px 14px; border-radius: 6px; pointer-events: none; opacity: 0;
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-8px);
+      z-index: 10010; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--color-fill1-1, #ffffff); color: var(--color-text1-4, #292929);
+      border: 1px solid var(--color-line1-1, #e9edf0); border-radius: var(--corner-2, 4px);
+      font-family: var(--font-family-base, -apple-system, sans-serif);
+      font-size: 13px; line-height: 1.4; padding: 9px 16px; pointer-events: none; opacity: 0;
       transition: opacity 0.18s ease, transform 0.18s ease; white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow-2, 0 5px 15px rgba(0,0,0,0.15));
     }
     #yx-toast.yx-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #yx-toast .yx-toast-icon { display: inline-flex; align-items: center; flex-shrink: 0; }
+    #yx-toast.yx-toast-success .yx-toast-icon { color: var(--color-success-5, #35af58); }
+    #yx-toast.yx-toast-info .yx-toast-icon { color: var(--color-brand1-6, #006ad4); }
+    #yx-toast.yx-toast-warn .yx-toast-icon { color: var(--color-warning-5, #e28200); }
+    #yx-toast.yx-toast-error .yx-toast-icon { color: var(--color-error-5, #cd3021); }
 
+    /* 复刻 Cangjie 编辑器工具栏按钮（贴合旁边原生 Markdown 按钮质感） */
     .yx-md-convert-btn {
-      display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px;
-      margin-right: 6px; border-radius: 4px; border: 1px solid #d9dce3; background: #ffffff;
-      color: #4e5969; font-size: 12px; line-height: 1; cursor: pointer; user-select: none;
-      vertical-align: middle; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 7px;
+      margin-right: 4px; border-radius: var(--corner-2, 4px); border: 1px solid transparent;
+      background: transparent; color: var(--color-text1-3, #575757);
+      font-family: var(--font-family-base, -apple-system, sans-serif);
+      font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer;
+      user-select: none; vertical-align: middle; transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .yx-md-convert-btn:hover { border-color: #1b9aee; color: #1b9aee; background: #f0f9ff; }
+    .yx-md-convert-btn:hover {
+      background: var(--color-fill1-2, #f2f5f7); color: var(--color-brand1-6, #006ad4);
+    }
 
+    /* 复刻 Projex 详情栏 .next-btn.next-small.next-btn-text 风格小按钮 */
     .yx-copy-btn {
-      display: inline-flex; align-items: center; justify-content: center; height: 22px;
-      padding: 0 6px; margin-left: 4px; border-radius: 4px; border: 1px solid transparent;
-      background: transparent; color: #646a73; font-size: 11px; font-weight: 500;
-      cursor: pointer; user-select: none; line-height: 1; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 6px;
+      margin-left: 4px; border-radius: var(--corner-2, 4px); border: 0;
+      background: transparent; color: var(--color-text1-2, #6e6e6e);
+      font-family: var(--font-family-base, -apple-system, sans-serif);
+      font-size: 12px; font-weight: 500; cursor: pointer; user-select: none;
+      line-height: 1; vertical-align: middle; transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .yx-copy-btn:hover { background: #f0f1f4; color: #1b9aee; border-color: #e5e6eb; }
+    .yx-copy-btn:hover {
+      background: var(--color-fill1-2, #f2f5f7); color: var(--color-text1-4, #292929);
+    }
 
+    /* 复刻 Fusion Inline Notice Bar（草稿恢复提示条） */
     .yx-draft-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 12px; margin-bottom: 6px; border-radius: 5px;
-      background: #f0f9ff; border: 1px solid #bae0ff; color: #0958d9; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 12px; margin-bottom: 8px; border-radius: var(--corner-2, 4px);
+      background: var(--color-brand1-1, #ddf1ff); color: var(--color-text1-4, #292929);
+      font-family: var(--font-family-base, -apple-system, sans-serif); font-size: 12px;
     }
-    .yx-draft-banner .yx-draft-actions { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .yx-draft-banner .yx-draft-msg { display: inline-flex; align-items: center; gap: 6px; }
+    .yx-draft-banner .yx-draft-icon {
+      display: inline-flex; color: var(--color-brand1-6, #006ad4); flex-shrink: 0;
+    }
+    .yx-draft-banner .yx-draft-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .yx-draft-banner button {
-      border: 1px solid #91caff; background: #ffffff; color: #0958d9; border-radius: 4px;
-      padding: 2px 8px; font-size: 12px; cursor: pointer;
+      border: 0; background: transparent; padding: 2px 6px; border-radius: var(--corner-2, 4px);
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease;
     }
-    .yx-draft-banner button:hover { background: #e6f4ff; }
-    .yx-draft-banner button.yx-draft-dismiss {
-      border-color: transparent; background: transparent; color: #646a73;
-    }
-    .yx-draft-banner button.yx-draft-dismiss:hover { background: rgba(0,0,0,0.05); color: #1f2329; }
+    .yx-draft-banner button.yx-draft-restore { color: var(--color-brand1-6, #006ad4); }
+    .yx-draft-banner button.yx-draft-restore:hover { background: rgba(0, 106, 212, 0.1); }
+    .yx-draft-banner button.yx-draft-dismiss { color: var(--color-text1-2, #6e6e6e); }
+    .yx-draft-banner button.yx-draft-dismiss:hover { background: rgba(0, 0, 0, 0.06); color: var(--color-text1-4, #292929); }
   `;
 
   const styleEl = document.createElement("style");
@@ -342,7 +465,7 @@
     let css = "";
     if (dark) css += DARK_CSS;
     if (s.mdPreviewBeautify) css += MD_PREVIEW_CSS;
-    css += UI_CSS(dark ? "#dcdcdc" : "#2b2b2b", dark ? "#131313" : "#e8e8e8");
+    css += UI_CSS(dark ? "#dcdcdc" : "#292929", dark ? "#131313" : "#ffffff");
     styleEl.textContent = css;
     if (!styleEl.parentNode) document.documentElement.appendChild(styleEl);
   };
@@ -355,18 +478,21 @@
     }
   });
 
-  // ============ 轻量 Toast ============
+  // ============ 官方 Fusion Message 风格 Toast ============
   let toastEl = null;
   let toastTimer = null;
-  const showToast = (msg, duration = 2400) => {
+  const showToast = (msg, type = "success", duration = 2400) => {
     if (!document.body) return;
     if (!toastEl) {
       toastEl = document.createElement("div");
       toastEl.id = "yx-toast";
+      toastEl.innerHTML = `<span class="yx-toast-icon"></span><span class="yx-toast-text"></span>`;
       document.body.appendChild(toastEl);
     }
-    toastEl.textContent = msg;
-    toastEl.classList.add("yx-show");
+    const iconKey = type === "error" || type === "warn" ? "warn" : type === "info" ? "info" : "success";
+    toastEl.className = `yx-toast-${type} yx-show`;
+    toastEl.querySelector(".yx-toast-icon").innerHTML = ICONS[iconKey];
+    toastEl.querySelector(".yx-toast-text").textContent = msg;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl?.classList.remove("yx-show"), duration);
   };
@@ -374,7 +500,7 @@
   const copyText = async (text, label) => {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(`已复制${label}`);
+      showToast(`已复制${label}`, "success");
       return true;
     } catch {
       const ta = document.createElement("textarea");
@@ -384,7 +510,7 @@
       ta.select();
       const ok = document.execCommand("copy");
       ta.remove();
-      showToast(ok ? `已复制${label}` : "复制失败，请检查剪贴板权限");
+      showToast(ok ? `已复制${label}` : "复制失败，请检查剪贴板权限", ok ? "success" : "error");
       return ok;
     }
   };
@@ -402,7 +528,7 @@
       }
       menuIds = [];
     } else if (menuIds.length > 0) {
-      return; // 不支持反注册时避免重复追加菜单项
+      return;
     }
 
     const cur = getMode();
@@ -427,15 +553,10 @@
     menuIds.push(
       GM_registerMenuCommand("立即检测登录会话", () => {
         ensureAlive({ force: true, reason: "menu" }).then((r) => {
-          showToast(
-            r.state === "ok"
-              ? "会话状态正常"
-              : r.state === "recovered"
-                ? "已通过 SSO 静默恢复会话"
-                : r.state === "expired"
-                  ? "主账号会话已过期，请重新登录"
-                  : `检测异常：${r.detail || r.state}`
-          );
+          if (r.state === "ok") showToast("会话状态正常", "success");
+          else if (r.state === "recovered") showToast("已通过 SSO 静默恢复会话", "success");
+          else if (r.state === "expired") showToast("主账号会话已过期，请重新登录", "error", 3200);
+          else showToast(`检测异常：${r.detail || r.state}`, "warn", 3200);
         });
       })
     );
@@ -444,13 +565,15 @@
   // ============ 自动续登与重登回原位 ============
   // 2026-12 真实链路核验：
   //   1. 主账号最长 72h / RAM 最长 24h 为服务端绝对过期上限，不可滑动延寿
-  //   2. devops /metric 接口掉线时返回 302 → account-devops/login 而非 401，需校验 finalUrl + JSON
-  //   3. AONE_SESSION 过期但阿里云主 SSO 仍有效时，account.aliyun.com/login/login.htm 通过 JS
+  //   2. 探活接口选用 /metric/biz/api/report/get_personal_report?_input_charset=utf-8：
+  //      - 无 Referer（GM_xmlhttpRequest 后台请求）同样稳定返回 200 JSON（不会触发旧接口的 402 计费拦截）
+  //      - 未登录时返回 302 → account-devops/login，且不会清空 .aliyun.com 主登录票据 login_aliyunid_ticket
+  //   3. devops 同域页面优先用原生 fetch(..., { redirect: "manual" }) 探活，零跨域头差异；
+  //      codeup/flow 跨域页面走 GM_xmlhttpRequest 并显式附带 Referer
+  //   4. AONE_SESSION 过期但阿里云主 SSO 仍有效时，account.aliyun.com/login/login.htm 通过 JS
   //      回调 account-devops 换票，GM_xmlhttpRequest 无法执行 JS；须用隐藏 iframe 加载并回收
-  //   4. 跨标签页共享探活/换票锁与恢复事件，任一标签重登后旧标签自动自愈
   const HOST = "https://devops.aliyun.com";
-  const TB_KEEPALIVE_URL =
-    HOST + "/metric/api/card/project/workitem-done-distribution?phases=100&types=1,3&timeUsage=";
+  const PROBE_URL = HOST + "/metric/biz/api/report/get_personal_report?_input_charset=utf-8";
   const LOGIN_ENTRY_URL = HOST + "/login?next_url=";
   const LOGIN_HOST_RE =
     /account-devops\.aliyun\.com|account\.aliyun\.com|signin\.aliyun\.com|passport\.aliyun\.com|\/login(\?|$|\.htm)/i;
@@ -462,7 +585,7 @@
   const RETURN_URL_TTL = 10 * 60 * 1000;
 
   const authState = {
-    status: "unknown", // unknown | ok | refreshing | expired
+    status: "unknown", // unknown | checking | ok | refreshing | expired
     recoveries: 0,
     lastDetail: "",
     inFlight: null,
@@ -475,6 +598,10 @@
         url,
         anonymous: false,
         timeout: 15000,
+        headers: {
+          Referer: HOST + "/workbench",
+          Accept: "application/json, text/plain, */*",
+        },
         onload: (r) =>
           resolve({
             status: r.status,
@@ -486,9 +613,31 @@
       });
     });
 
+  // devops 同域优先用原生 fetch(redirect:"manual")，避免扩展后台请求丢失页面会话上下文
+  const probeRaw = async () => {
+    if (isDevops && typeof fetch === "function") {
+      try {
+        const r = await fetch(PROBE_URL, {
+          method: "GET",
+          credentials: "include",
+          redirect: "manual",
+          cache: "no-store",
+        });
+        if (r.type === "opaqueredirect" || r.status === 302 || r.status === 301) {
+          return { status: 302, finalUrl: LOGIN_ENTRY_URL, text: "" };
+        }
+        const text = await r.text().catch(() => "");
+        return { status: r.status, finalUrl: r.url || PROBE_URL, text };
+      } catch {
+        // 降级到 GM_xmlhttpRequest
+      }
+    }
+    return gmFetch(PROBE_URL);
+  };
+
   // 严格探活：仅当返回 200 + 未跳登录域 + JSON isSuccessful === true 才算有效
   const probeAuth = async () => {
-    const r = await gmFetch(TB_KEEPALIVE_URL);
+    const r = await probeRaw();
     if (r.err) return { state: "error", detail: r.err };
     if (r.status === 401 || r.status === 302 || LOGIN_HOST_RE.test(r.finalUrl)) {
       return { state: "unauthorized", detail: `${r.status} ${r.finalUrl.slice(0, 80)}` };
@@ -496,13 +645,12 @@
     if (r.status === 200 && r.finalUrl.startsWith(HOST + "/")) {
       try {
         const data = JSON.parse(r.text);
-        if (data?.isSuccessful === true) return { state: "ok", detail: "200 json" };
+        if (data?.isSuccessful === true || data?.code === 200) return { state: "ok", detail: "200 json" };
         if (data?.errorCode === "Unauthorized" || data?.statusCode === 401) {
           return { state: "unauthorized", detail: "json unauthorized" };
         }
-        return { state: "error", detail: `unexpected json(${data?.statusCode ?? "?"})` };
+        return { state: "error", detail: `unexpected json(${data?.statusCode ?? data?.code ?? "?"})` };
       } catch {
-        // 返回非 JSON（例如被代理或登录 HTML 页劫持）
         if (/阿里云登录|account\.aliyun\.com|login/i.test(r.text.slice(0, 600))) {
           return { state: "unauthorized", detail: "200 login html" };
         }
@@ -523,7 +671,6 @@
       const now = Date.now();
       const lockTs = GM_getValue("yxRefreshLock", 0);
       if (now - lockTs < REFRESH_LOCK_TTL) {
-        // 另一个标签页正在换票，短等后复查
         setTimeout(async () => {
           const recheck = await probeAuth();
           resolve({ ok: recheck.state === "ok", reason: recheck.state === "ok" ? "peer_tab" : recheck.detail });
@@ -578,7 +725,6 @@
           });
           return;
         }
-        // 在 codeup/flow 域名上 iframe 跳回 devops 时跨域不可读 href，需主动探活核验
         if (!isDevops && loadCount >= 1) {
           setTimeout(() => {
             if (settled) return;
@@ -589,7 +735,7 @@
         }
       });
 
-      iframe.src = LOGIN_ENTRY_URL + encodeURIComponent(TB_KEEPALIVE_URL);
+      iframe.src = LOGIN_ENTRY_URL + encodeURIComponent(PROBE_URL);
       document.body.appendChild(iframe);
     });
 
@@ -634,17 +780,20 @@
 
     const now = Date.now();
     const lastOk = GM_getValue("yxLastProbeOk", 0);
-    if (!force && authState.status !== "expired" && now - lastOk < PROBE_INTERVAL) {
+    if (!force && authState.status !== "expired" && lastOk > 0 && now - lastOk < PROBE_INTERVAL) {
       if (authState.status === "unknown") setAuthUIState("ok", "cached");
       return Promise.resolve({ state: "ok", detail: "throttled" });
     }
+
+    const prevStatus = authState.status;
+    if (prevStatus === "unknown") setAuthUIState("checking", "检测中…");
 
     const run = (async () => {
       const p = await probeAuth();
       if (p.state === "ok") {
         const ts = Date.now();
         GM_setValue("yxLastProbeOk", ts);
-        if (authState.status === "expired") {
+        if (prevStatus === "expired") {
           GM_setValue("yxAuthEvent", { status: "ok", ts });
         }
         setAuthUIState("ok", p.detail);
@@ -653,8 +802,7 @@
 
       if (p.state === "error") {
         console.warn(`${LOG_PREFIX} 探活网络异常（${reason}）：${p.detail}`);
-        authState.lastDetail = p.detail;
-        renderPopover();
+        setAuthUIState(prevStatus === "ok" ? "ok" : "unknown", p.detail);
         return { state: "error", detail: p.detail };
       }
 
@@ -670,7 +818,7 @@
         GM_setValue("yxAuthEvent", { status: "ok", ts });
         setAuthUIState("ok", `recovered(${res.reason})`);
         console.info(`${LOG_PREFIX} 已通过 SSO 静默恢复会话（第 ${authState.recoveries} 次，${res.reason}）`);
-        showToast("云效会话已自动静默续期");
+        showToast("云效会话已自动静默续期", "success");
         return { state: "recovered", detail: res.reason };
       }
 
@@ -692,7 +840,7 @@
     if (!ev || typeof ev !== "object") return;
     if (ev.status === "ok" && authState.status === "expired") {
       setAuthUIState("ok", "peer_recovered");
-      showToast("检测到其他标签页已重新登录，会话已恢复");
+      showToast("检测到其他标签页已重新登录，会话已恢复", "success");
     } else if (ev.status === "expired" && authState.status !== "expired") {
       setAuthUIState("expired", "peer_expired");
     }
@@ -710,8 +858,7 @@
     renderPopover();
   });
 
-  // ============ 导航栏入口 + 过期胶囊 + 轻量设置 Popover ============
-  const TOGGLE_ICONS = { auto: "◐", dark: "☾", light: "☀" };
+  // ============ 导航栏入口 + 过期胶囊 + 云效官方风格设置 Popover ============
   const TOGGLE_LABELS = { auto: "跟随系统", dark: "暗色", light: "亮色" };
   let toggleBtn = null;
   let expiredPill = null;
@@ -724,12 +871,13 @@
     const mode = getMode();
     const stateText = {
       ok: "正常",
+      checking: "检测中",
       refreshing: "续期中",
       expired: "已过期",
       unknown: "待检测",
     }[authState.status];
     const tip = `主题：${TOGGLE_LABELS[mode]} · 会话：${stateText}（左键切主题 / 右键打开面板）`;
-    toggleBtn.querySelector(".yx-icon").textContent = TOGGLE_ICONS[mode];
+    toggleBtn.querySelector(".yx-icon").innerHTML = ICONS[mode];
     toggleBtn.dataset.tip = tip;
     toggleBtn.setAttribute("aria-label", tip);
     toggleBtn.className = `tb-navigation-entrance yx-state-${authState.status}`;
@@ -748,7 +896,7 @@
       const pill = document.createElement("button");
       pill.id = "yx-expired-pill";
       pill.type = "button";
-      pill.textContent = "会话已过期 · 去登录";
+      pill.innerHTML = `${ICONS.warn}<span>会话已过期 · 去登录</span>`;
       pill.title = "点击重新登录，完成后自动回到当前页面";
       pill.addEventListener("click", triggerManualRelogin);
       expiredPill = pill;
@@ -764,66 +912,66 @@
     }
   };
 
+  const renderSwitchRow = (key, label) => `
+    <label class="yx-switch-row">
+      <span>${label}</span>
+      <span class="yx-switch">
+        <input type="checkbox" data-setting="${key}">
+        <span class="yx-switch-track"></span>
+      </span>
+    </label>
+  `;
+
   const ensurePopover = () => {
     if (popoverEl || !document.body) return popoverEl;
     const el = document.createElement("div");
     el.id = "yx-popover";
+    el.className = "next-overlay-inner";
     el.innerHTML = `
       <div class="yx-pop-head">
         <span class="yx-pop-title">云效增强</span>
         <span class="yx-pop-ver">v0.6.0</span>
       </div>
-      <div class="yx-section">
-        <div class="yx-sec-label">主题模式</div>
-        <div class="yx-seg" data-yx-seg="theme">
-          <button type="button" data-mode="auto">◐ 跟随系统</button>
-          <button type="button" data-mode="dark">☾ 暗色</button>
-          <button type="button" data-mode="light">☀ 亮色</button>
-        </div>
-      </div>
-      <div class="yx-section">
-        <div class="yx-sec-label">会话续登</div>
-        <div class="yx-auth-box">
-          <div class="yx-auth-row">
-            <span>当前状态</span>
-            <span class="yx-badge" data-yx="auth-badge">待检测</span>
-          </div>
-          <div class="yx-auth-row">
-            <span>上次探活</span>
-            <span data-yx="last-probe">从未</span>
-          </div>
-          <div class="yx-auth-row">
-            <span>上次静默换票</span>
-            <span data-yx="last-refresh">从未</span>
-          </div>
-          <div class="yx-btn-row">
-            <button type="button" class="yx-btn" data-yx="btn-probe">立即检测</button>
-            <button type="button" class="yx-btn yx-btn-primary" data-yx="btn-relogin">重登并回本页</button>
+      <div class="yx-pop-body">
+        <div class="yx-section">
+          <div class="yx-sec-label">外观主题</div>
+          <div class="yx-seg" data-yx-seg="theme">
+            <button type="button" data-mode="auto">${ICONS.auto}<span>跟随系统</span></button>
+            <button type="button" data-mode="dark">${ICONS.dark}<span>暗色</span></button>
+            <button type="button" data-mode="light">${ICONS.light}<span>亮色</span></button>
           </div>
         </div>
-      </div>
-      <div class="yx-section">
-        <div class="yx-sec-label">增强开关</div>
-        <label class="yx-toggle-row">
-          <span>自动续登与掉线提醒</span>
-          <input type="checkbox" data-setting="autoKeepalive">
-        </label>
-        <label class="yx-toggle-row">
-          <span>富文本粘贴 Markdown 自动排版</span>
-          <input type="checkbox" data-setting="mdAutoPaste">
-        </label>
-        <label class="yx-toggle-row">
-          <span>Markdown 预览排版美化</span>
-          <input type="checkbox" data-setting="mdPreviewBeautify">
-        </label>
-        <label class="yx-toggle-row">
-          <span>需求/缺陷一键复制引用与分支</span>
-          <input type="checkbox" data-setting="workitemQuickCopy">
-        </label>
-        <label class="yx-toggle-row">
-          <span>描述与评论防丢草稿箱</span>
-          <input type="checkbox" data-setting="draftGuard">
-        </label>
+        <div class="yx-divider"></div>
+        <div class="yx-section">
+          <div class="yx-sec-label">会话续登</div>
+          <div class="yx-auth-box">
+            <div class="yx-auth-row">
+              <span>当前状态</span>
+              <span class="yx-tag yx-tag-unknown" data-yx="auth-badge">待检测</span>
+            </div>
+            <div class="yx-auth-row">
+              <span>上次探活</span>
+              <span class="yx-auth-val" data-yx="last-probe">从未</span>
+            </div>
+            <div class="yx-auth-row">
+              <span>上次静默换票</span>
+              <span class="yx-auth-val" data-yx="last-refresh">从未</span>
+            </div>
+            <div class="yx-btn-row">
+              <button type="button" class="yx-btn" data-yx="btn-probe">立即检测</button>
+              <button type="button" class="yx-btn yx-btn-primary" data-yx="btn-relogin">重登并回本页</button>
+            </div>
+          </div>
+        </div>
+        <div class="yx-divider"></div>
+        <div class="yx-section">
+          <div class="yx-sec-label">Projex 效率增强</div>
+          ${renderSwitchRow("autoKeepalive", "自动续登与掉线提醒")}
+          ${renderSwitchRow("mdAutoPaste", "富文本粘贴 Markdown 自动排版")}
+          ${renderSwitchRow("mdPreviewBeautify", "Markdown 预览排版美化")}
+          ${renderSwitchRow("workitemQuickCopy", "需求/缺陷一键复制引用与分支")}
+          ${renderSwitchRow("draftGuard", "描述与评论防丢草稿箱")}
+        </div>
       </div>
     `;
 
@@ -845,15 +993,10 @@
       btn.disabled = false;
       btn.textContent = "立即检测";
       renderPopover();
-      showToast(
-        r.state === "ok"
-          ? "会话状态正常"
-          : r.state === "recovered"
-            ? "已静默续期成功"
-            : r.state === "expired"
-              ? "会话已过期，请点击重登"
-              : `检测异常：${r.detail || r.state}`
-      );
+      if (r.state === "ok") showToast("会话状态正常", "success");
+      else if (r.state === "recovered") showToast("已静默续期成功", "success");
+      else if (r.state === "expired") showToast("会话已过期，请点击重登", "error", 3200);
+      else showToast(`检测异常：${r.detail || r.state}`, "warn", 3200);
     });
 
     el.querySelector('[data-yx="btn-relogin"]').addEventListener("click", triggerManualRelogin);
@@ -864,7 +1007,7 @@
         setSetting(key, chk.checked);
         applyStyles();
         if (key === "workitemQuickCopy") scanWorkitemCopyButtons();
-        showToast(`${chk.checked ? "已开启" : "已关闭"}设置`);
+        showToast(chk.checked ? "已开启" : "已关闭", "info", 1600);
       });
     });
 
@@ -888,14 +1031,15 @@
 
     const badge = popoverEl.querySelector('[data-yx="auth-badge"]');
     const map = {
-      ok: ["正常", "yx-badge-ok"],
-      refreshing: ["静默续期中", "yx-badge-refreshing"],
-      expired: ["已过期", "yx-badge-expired"],
-      unknown: ["待检测", "yx-badge-unknown"],
+      ok: ["正常", "yx-tag-ok"],
+      checking: ["检测中", "yx-tag-checking"],
+      refreshing: ["静默续期中", "yx-tag-refreshing"],
+      expired: ["已过期", "yx-tag-expired"],
+      unknown: ["待检测", "yx-tag-unknown"],
     };
     const [text, cls] = map[authState.status] || map.unknown;
     badge.textContent = text;
-    badge.className = `yx-badge ${cls}`;
+    badge.className = `yx-tag ${cls}`;
 
     popoverEl.querySelector('[data-yx="last-probe"]').textContent = fmtTime(GM_getValue("yxLastProbeOk", 0));
     popoverEl.querySelector('[data-yx="last-refresh"]').textContent = fmtTime(GM_getValue("yxLastRefreshOk", 0));
@@ -927,20 +1071,11 @@
     const btn = document.createElement("div");
     btn.id = "yx-theme-toggle";
     btn.className = "tb-navigation-entrance";
-    btn.style.cssText =
-      "width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;" +
-      "cursor:pointer;color:#8f8f8f;font-size:16px;background:transparent;";
     const icon = document.createElement("span");
     icon.className = "yx-icon";
     const dot = document.createElement("span");
     dot.className = "yx-status-dot";
     btn.append(icon, dot);
-    btn.addEventListener("mouseenter", () => {
-      btn.style.background = "rgba(128,128,128,0.25)";
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.background = "transparent";
-    });
     btn.addEventListener("click", (e) => {
       if (e.altKey || e.shiftKey) {
         openPopover();
@@ -976,25 +1111,21 @@
 
   const renderInline = (raw) => {
     const codeSpans = [];
-    // 先提取行内代码防止内部符号被误解析
     let text = raw.replace(/`([^`\n]+)`/g, (_m, code) => {
       const idx = codeSpans.push(`<code>${escapeHtml(code)}</code>`) - 1;
       return `\uE000CODE${idx}\uE000`;
     });
     text = escapeHtml(text);
-    // 链接与图片（图片降级为链接文本，避免外链破图）
     text = text.replace(/!?\[([^\]\n]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, label, url) => {
       const safe = sanitizeUrl(url);
       if (!safe) return m;
       return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`;
     });
-    // 粗斜体 / 粗体 / 斜体 / 删除线
     text = text.replace(/\*\*\*([^*\n]+)\*\*\*/g, "<strong><em>$1</em></strong>");
     text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
     text = text.replace(/(^|[\s(（【：:])__([^_\n]+)__(?=[\s)）】，。；：:,.!?]|$)/g, "$1<strong>$2</strong>");
     text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
     text = text.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
-    // 还原行内代码
     text = text.replace(/\uE000CODE(\d+)\uE000/g, (_m, i) => codeSpans[Number(i)]);
     return text;
   };
@@ -1016,13 +1147,11 @@
     while (i < lines.length) {
       const line = lines[i];
 
-      // 空行
       if (/^\s*$/.test(line)) {
         i++;
         continue;
       }
 
-      // 围栏代码块
       const fence = line.match(/^\s*(`{3,}|~{3,})([^\n]*)$/);
       if (fence) {
         const marker = fence[1][0];
@@ -1038,7 +1167,6 @@
         continue;
       }
 
-      // 标题
       const heading = line.match(/^(#{1,6})\s+(.+?)\s*#*$/);
       if (heading) {
         const lvl = heading[1].length;
@@ -1047,14 +1175,12 @@
         continue;
       }
 
-      // 分割线
       if (/^\s*(?:[-*_]\s*){3,}$/.test(line)) {
         out.push("<hr>");
         i++;
         continue;
       }
 
-      // GFM 表格
       if (line.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1])) {
         const headers = splitTableRow(line);
         i += 2;
@@ -1073,7 +1199,6 @@
         continue;
       }
 
-      // 引用块
       if (/^\s*>\s?/.test(line)) {
         const qLines = [];
         while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
@@ -1084,7 +1209,6 @@
         continue;
       }
 
-      // 无序 / 有序列表
       const ulMatch = line.match(/^(\s*)[-*+]\s+(.*)$/);
       const olMatch = line.match(/^(\s*)\d+[.)]\s+(.*)$/);
       if (ulMatch || olMatch) {
@@ -1100,7 +1224,6 @@
             body = body.replace(/^\[ \]\s+/, "☐ ").replace(/^\[[xX]\]\s+/, "☑ ");
           }
           i++;
-          // 续行缩进合并到当前列表项
           while (
             i < lines.length &&
             /^\s{2,}\S/.test(lines[i]) &&
@@ -1116,7 +1239,6 @@
         continue;
       }
 
-      // 普通段落
       const pLines = [];
       while (
         i < lines.length &&
@@ -1140,7 +1262,6 @@
     if (!text || text.length < 4) return false;
     const trimmed = text.trim();
     if (!trimmed) return false;
-    // 排除纯 JSON 或 HTML 源码片段
     if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
       try {
         JSON.parse(trimmed);
@@ -1151,12 +1272,10 @@
     }
     if (/^<[a-z][\s\S]*>$/i.test(trimmed)) return false;
 
-    // 强特征：标题行 / 围栏代码块 / GFM 表格
     if (/^#{1,6}\s+\S/m.test(trimmed)) return true;
     if (/^\s*```[\w-]*\s*$/m.test(trimmed)) return true;
     if (/^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/m.test(trimmed)) return true;
 
-    // 组合特征：至少命中 2 项
     let score = 0;
     if (/\*\*[^*\n]{1,120}\*\*/.test(trimmed)) score++;
     if (/`[^`\n]{1,80}`/.test(trimmed)) score++;
@@ -1168,8 +1287,6 @@
   };
 
   // ============ Cangjie 富文本编辑器：Markdown 智能粘贴 + 工具栏兜底转换 ============
-  // 2026-12 实测确认：Cangjie 编辑态通过隐藏 textarea[data-cangjie-dockey="<k>"] 接收 paste，
-  // 若 clipboardData 携带标准 text/html 会直接渲染为原生 heading/list/code/blockquote 块。
   const syntheticPasteEvents = new WeakSet();
   let lastPasteHadShift = false;
 
@@ -1227,24 +1344,21 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       dispatchRichPaste(target, html, plain);
-      showToast("已将 Markdown 转为富文本（Cmd/Ctrl+Z 可撤销）");
+      showToast("已将 Markdown 转为富文本（Cmd/Ctrl+Z 可撤销）", "success");
     },
     true
   );
 
-  // 从 Cangjie 内容节点按块提取多行文本
   const extractCangjieText = (editorRoot) => {
     const contentEl = editorRoot?.querySelector('[data-cangjie-content="true"]');
     if (!contentEl) return "";
     const blocks = [...contentEl.querySelectorAll('[data-cangjie-leaf-block="true"]')];
     if (!blocks.length) return (contentEl.textContent || "").trim();
     const lines = blocks.map((b) => {
-      // 剔除 placeholder 节点文案与零宽字符
       const clone = b.cloneNode(true);
       clone.querySelectorAll('[data-testid="cangjie-placeholder"]').forEach((n) => n.remove());
       return (clone.textContent || "").replace(/[\u200B\uFEFF]/g, "");
     });
-    // 去掉末尾多余空行
     while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
     return lines.join("\n");
   };
@@ -1259,11 +1373,10 @@
     return editorRoot?.querySelector("textarea[data-cangjie-dockey]") || document.querySelector("textarea[data-cangjie-dockey]");
   };
 
-  // 全选 Cangjie 编辑器内容并替换为指定 HTML / 纯文本
   const replaceCangjieContent = (editorRoot, html, plain) => {
     const ta = findCangjieTextarea(editorRoot);
     if (!ta) {
-      showToast("未找到活动编辑器输入焦点，请先点击编辑区");
+      showToast("未找到活动编辑器输入焦点，请先点击编辑区", "warn");
       return false;
     }
     if (!html) return false;
@@ -1290,7 +1403,7 @@
   const replaceCangjieWithMarkdown = (editorRoot, mdText) =>
     replaceCangjieContent(editorRoot, markdownToHtml(mdText), mdText);
 
-  // 在 Cangjie 工具栏「Markdown」按钮左侧注入「MD→富文本」兜底按钮
+  // 在 Cangjie 工具栏「Markdown」按钮左侧注入官方风格「MD→富文本」按钮
   const injectMdConvertButtons = () => {
     if (!isDevops) return;
     document.querySelectorAll('.aone-editor .bi-toolbar .customToolbarIcon[title*="Markdown"]').forEach((mdToggle) => {
@@ -1300,10 +1413,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "yx-md-convert-btn J_doNotFoldDrawer";
-      btn.textContent = "MD→富文本";
+      btn.innerHTML = `${ICONS.spark}<span>MD→富文本</span>`;
       btn.title = "将当前编辑区内的 Markdown 纯文本一键转换为原生富文本";
       btn.addEventListener("mousedown", (e) => {
-        // 阻止点击按钮导致编辑器失焦丢失选区
         e.preventDefault();
       });
       btn.addEventListener("click", (e) => {
@@ -1311,11 +1423,11 @@
         e.stopPropagation();
         const raw = extractCangjieText(editorRoot);
         if (!raw.trim()) {
-          showToast("当前编辑区为空");
+          showToast("当前编辑区为空", "info");
           return;
         }
         if (replaceCangjieWithMarkdown(editorRoot, raw)) {
-          showToast("已将当前内容按 Markdown 转为富文本");
+          showToast("已将当前内容按 Markdown 转为富文本", "success");
         }
       });
       mdToggle.parentElement.insertBefore(btn, mdToggle);
@@ -1325,11 +1437,9 @@
   // ============ Projex 需求/缺陷一键复制引用与 Git 分支名 ============
   const buildCleanWorkitemUrl = () => {
     const u = new URL(location.href);
-    // 独立详情页：直接去掉全部多余 query/hash
     if (/\/projex\/(project\/[^/]+\/)?(req|bug|task)\/[a-f0-9]+/i.test(u.pathname)) {
       return `${u.origin}${u.pathname}`;
     }
-    // 列表/迭代抽屉页：剥离无关追踪参数
     for (const k of ["spm", "scm", "from", "utm_source", "utm_medium"]) {
       u.searchParams.delete(k);
     }
@@ -1374,7 +1484,7 @@
       const mdBtn = document.createElement("button");
       mdBtn.type = "button";
       mdBtn.className = "yx-copy-btn";
-      mdBtn.textContent = "MD";
+      mdBtn.innerHTML = `${ICONS.copyMd}<span>MD</span>`;
       mdBtn.title = "复制 Markdown 引用：[编号 标题](干净链接)";
       mdBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1386,7 +1496,7 @@
       const brBtn = document.createElement("button");
       brBtn.type = "button";
       brBtn.className = "yx-copy-btn";
-      brBtn.textContent = "分支";
+      brBtn.innerHTML = `${ICONS.branch}<span>分支</span>`;
       brBtn.title = "复制 Git 分支名（按需求/缺陷自动匹配 feat/fix 前缀）";
       brBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1486,21 +1596,22 @@
 
   const attachDraftGuard = (editorRoot) => {
     if (!getSettings().draftGuard || watchedEditors.has(editorRoot)) return;
-    // 仅接管编辑态 Cangjie 编辑器（有工具栏）
     if (!editorRoot.querySelector(".bi-toolbar")) return;
     watchedEditors.add(editorRoot);
 
     const key = getDraftKey(editorRoot);
     const initialText = extractCangjieText(editorRoot).trim();
 
-    // 若发现历史未提交草稿且与当前初始内容不同，弹出轻量恢复条
     const existing = readDraft(key);
     if (existing && existing.text.trim() && existing.text.trim() !== initialText) {
       if (!editorRoot.parentElement?.querySelector(".yx-draft-banner")) {
         const banner = document.createElement("div");
         banner.className = "yx-draft-banner";
         banner.innerHTML = `
-          <span>发现未保存草稿（${fmtAgo(existing.ts)}，${existing.text.trim().length} 字）</span>
+          <span class="yx-draft-msg">
+            <span class="yx-draft-icon">${ICONS.info}</span>
+            <span>发现未保存草稿（${fmtAgo(existing.ts)}，${existing.text.trim().length} 字）</span>
+          </span>
           <span class="yx-draft-actions">
             <button type="button" class="yx-draft-restore">恢复草稿</button>
             <button type="button" class="yx-draft-dismiss">忽略</button>
@@ -1523,7 +1634,7 @@
               );
           if (ok) {
             banner.remove();
-            showToast("已恢复未保存草稿");
+            showToast("已恢复未保存草稿", "success");
           }
         });
         banner.querySelector(".yx-draft-dismiss").addEventListener("click", () => {
@@ -1534,7 +1645,6 @@
       }
     }
 
-    // 通过观测 Cangjie 渲染区变更防抖保存草稿（兼容隐藏 textarea 挂在 body 下的结构）
     let saveTimer = null;
     const scheduleSave = () => {
       if (!getSettings().draftGuard) return;
@@ -1562,7 +1672,6 @@
       contentObserver.observe(contentNode, { childList: true, subtree: true, characterData: true });
     }
 
-    // 绑定同区域「提交」「保存」「取消」按钮，完成操作后清理草稿
     const actionWrap =
       editorRoot.closest(".workitemComment") ||
       editorRoot.closest(".workitemDetailEditor") ||

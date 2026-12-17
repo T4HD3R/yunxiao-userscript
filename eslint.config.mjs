@@ -23,6 +23,7 @@ export default [
         HTMLTextAreaElement: "readonly",
         HTMLElement: "readonly",
         URL: "readonly",
+        fetch: "readonly",
         console: "readonly",
         setInterval: "readonly",
         clearInterval: "readonly",

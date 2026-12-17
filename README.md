@@ -23,7 +23,7 @@
 
 ### 自动续登 & 重登回原位
 
-- **严格探活**：同时校验 HTTP `200`、未跳登录域、响应为合法 JSON 且 `isSuccessful === true`，杜绝把 302 登录页误判成心跳成功
+- **严格探活**：选用无 `Referer` 同样稳定返回 200 且未登录时绝不清空主登录票据的接口，devops 同域优先使用原生 `fetch(redirect: "manual")`，跨域走带 `Referer` 的 `GM_xmlhttpRequest`，彻底杜绝旧接口的 `402` 异常及 302 登录页误判
 - **唤醒即检 + 弹窗观测**：20 分钟跨页节流巡检 + `visibilitychange` 休眠/切回标签立刻检活 + 监听云效原生过期弹窗
 - **隐藏 iframe 真·静默换票**：阿里云 `account.aliyun.com/login/login.htm` 通过页面 JS 回调 `account-devops` 换发 `AONE_SESSION`，普通 HTTP 请求无法执行 JS；当子会话失效且阿里云主 SSO（主账号最长 72h / RAM 最长 24h）仍有效时，通过 1×1 隐藏 iframe 指向轻量接口完成无感换票并自动回收
 - **跨标签页自愈**：通过 `GM_addValueChangeListener` 同步恢复信号，任一标签页重登后其余旧标签自动恢复正常状态
