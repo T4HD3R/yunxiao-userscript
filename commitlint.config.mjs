@@ -4,7 +4,19 @@ export default {
     "scope-enum": [
       2,
       "always",
-      ["dark", "keepalive", "toggle", "meta", "repo", "deps", "ci", "docs"],
+      [
+        "dark",
+        "keepalive",
+        "toggle",
+        "editor",
+        "projex",
+        "panel",
+        "meta",
+        "repo",
+        "deps",
+        "ci",
+        "docs",
+      ],
     ],
   },
 };

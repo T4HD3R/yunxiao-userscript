@@ -10,7 +10,7 @@
 
 ## Commit 规范
 
-Conventional Commits，scope 限定：`dark`（暗色）、`keepalive`（续登）、`toggle`（切换按钮）、`meta`（版本发布）、`repo`（仓库设施）、`deps`、`ci`、`docs`。
+Conventional Commits，scope 限定：`dark`（暗色）、`keepalive`（续登）、`toggle`（切换按钮）、`editor`（Markdown/富文本编辑器）、`projex`（Projex 效率增强）、`panel`（设置面板）、`meta`（版本发布）、`repo`（仓库设施）、`deps`、`ci`、`docs`。
 
 ```
 feat(keepalive): probe heartbeat endpoint on real session
